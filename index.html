@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NOA KEY — Hệ Thống Key, Hack & Script Roblox</title>
+<style>
+  :root {
+    --bg-dark: #060911;
+    --bg-card: #0e1424;
+    --bg-input: #151e34;
+    --primary: #00f0ff;
+    --primary-glow: rgba(0, 240, 255, 0.22);
+    --accent: #8b5cf6;
+    --gold: #fbbf24;
+    --success: #10b981;
+    --danger: #f43f5e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #233152;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.1), transparent 38%),
+      radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.05), transparent 40%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: rgba(14, 20, 36, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 8px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.muted { color: var(--text-muted); border-color: #1e293b; }
+
+  .brand {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    background: linear-gradient(90deg, var(--primary), #38bdf8, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .coin-badge {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(245, 158, 11, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.12);
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 15, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 199;
+    display: none;
+  }
+  .overlay.active { display: block; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border);
+    z-index: 200;
+    transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 14px;
+    overflow-y: auto;
+  }
+  .sidebar.open { left: 0; }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .close-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .nav-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+    text-decoration: none;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: var(--bg-input);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.1);
+  }
+
+  .nav-item.admin-tab {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(244, 63, 94, 0.12));
+    border-color: rgba(251, 191, 36, 0.55);
+    color: var(--gold);
+    display: none;
+    font-weight: 800;
+  }
+  .nav-item.admin-tab.unlocked { display: flex; }
+
+  .status-box {
+    margin-top: auto;
+    background: var(--bg-input);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  main {
+    flex: 1;
+    padding: 14px;
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(18, 26, 46, 0.96), rgba(12, 18, 32, 0.98));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .bot-box {
+    border: 1px solid rgba(0, 240, 255, 0.55);
+    box-shadow: 0 0 22px var(--primary-glow);
+  }
+
+  .bot-chat {
+    background: #060911;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 115px;
+    max-height: 210px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .msg-bot { color: var(--primary); margin-bottom: 8px; }
+  .msg-user { color: var(--text-main); margin-bottom: 8px; text-align: right; }
+  .msg-sys { color: var(--gold); margin-bottom: 8px; font-style: italic; }
+
+  .input-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+  .btn {
+    background: linear-gradient(135deg, var(--primary), #0284c7);
+    color: #04101a;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: scale(0.96); }
+  .btn:disabled {
+    background: #243047;
+    color: #64748b;
+    cursor: not-allowed;
+    filter: none;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #151003;
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: #041810;
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #fb7185, #e11d48);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: rgba(0, 240, 255, 0.06);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    color: var(--primary);
+  }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+
+  .item-info h4 {
+    font-size: 13.5px;
+    margin-bottom: 3px;
+    color: var(--text-main);
+  }
+
+  .item-info p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(0, 240, 255, 0.14);
+    color: var(--primary);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+  }
+  .badge-gold { background: rgba(251, 191, 36, 0.15); color: var(--gold); border-color: rgba(251, 191, 36, 0.35); }
+  .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
+  .badge-op { background: rgba(244, 63, 94, 0.18); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+
+  .code-box {
+    background: #060911;
+    border: 1px dashed var(--border);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: #93c5fd;
+    word-break: break-all;
+    margin-top: 8px;
+  }
+
+  .timer-banner {
+    background: rgba(0, 240, 255, 0.07);
+    border: 1px dashed rgba(0, 240, 255, 0.4);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  /* ====== BANANA PREMIUM EXECUTOR-STYLE ADMIN HUB ====== */
+  .banana-hub {
+    background: #070a12;
+    border: 1.5px solid #eab308;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 28px rgba(234, 179, 8, 0.18);
+    margin-bottom: 14px;
+  }
+
+  .banana-topbar {
+    background: linear-gradient(90deg, #1b1505, #271c04, #141929);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.4);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .banana-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #fde047;
+  }
+
+  .banana-pill {
+    font-family: Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.14);
+    color: #fef08a;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+  }
+
+  .banana-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    background: #0b101d;
+    border-bottom: 1px solid #1e293b;
+    overflow-x: auto;
+  }
+
+  .btab-btn {
+    background: #121a2d;
+    border: 1px solid #24324d;
+    color: #94a3b8;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .btab-btn.active {
+    background: linear-gradient(135deg, #facc15, #eab308);
+    color: #111827;
+    border-color: #fde047;
+  }
+
+  .banana-body {
+    padding: 14px;
+  }
+
+  .btab-pane { display: none; }
+  .btab-pane.active { display: block; animation: fadeIn 0.16s ease; }
+
+  .hub-box {
+    background: #0d1322;
+    border: 1px solid #1f2d47;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hub-box-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fde047;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hub-console {
+    background: #04060b;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 10px;
+    max-height: 130px;
+    overflow-y: auto;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: #a7f3d0;
+    line-height: 1.45;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 1px solid var(--primary);
+    color: #f8fafc;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    display: none;
+    max-width: 90%;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <button class="icon-btn" onclick="playClickSfx(); toggleMenu();" title="Menu">☰</button>
+    <div class="brand">NOA KEY</div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊</button>
+    <div class="coin-badge">
+      <span id="headerKeyTag" style="opacity:0.85; font-size:10.5px;">[VÍ TẠM]</span>
+      <span>COIN:</span>
+      <span id="coinDisplay">0</span>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span style="font-weight:900; color:var(--primary); font-size:14px;">NOA HUB MENU</span>
+    <button class="close-btn" onclick="playClickSfx(); toggleMenu();">✕</button>
+  </div>
+
+  <div class="nav-item active" onclick="playClickSfx(); switchTab('bot', this)">
+    <span>NOA BOT (NHẬP KEY)</span>
+    <span class="badge" id="gateBadge">KHÓA</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('earn', this)">
+    <span>KIẾM COIN</span>
+    <span class="badge-gold badge">+5-10 COIN</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('giftcode', this)">
+    <span>NHẬP GIFTCODE</span>
+    <span class="badge-success badge">CODE</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('hacks', this)">
+    <span>BẢN HACK / EXECUTOR</span>
+    <span class="badge-gold badge">2 COIN</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('scripts', this)">
+    <span>SCRIPT ROBLOX</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('buykey', this)">
+    <span>MUA KEY</span>
+  </div>
+  <div class="nav-item" onclick="playClickSfx(); switchTab('robux', this)">
+    <span>ĐỔI RB FREE</span>
+  </div>
+  <div class="nav-item admin-tab" id="adminNav" onclick="playClickSfx(); switchTab('admin', this)">
+    <span>BANANA OP HUB</span>
+    <span class="badge-op badge">OP</span>
+  </div>
+
+  <div class="status-box">
+    <div style="color:var(--text-muted); margin-bottom:4px;">Ví Coin & Key đang dùng:</div>
+    <div id="activeKeyInfo" style="font-weight:700; color:var(--danger);">Chưa kích hoạt Key</div>
+  </div>
+</aside>
+
+<main>
+  <!-- TAB 1: NOA BOT -->
+  <section id="tab-bot" class="section active">
+    <div class="card bot-box">
+      <div class="card-title">
+        <span>NOA BOT — XÁC THỰC TRUY CẬP</span>
+        <span class="badge" id="botRoleBadge">GUEST</span>
+      </div>
+      <p class="card-sub">
+        Mỗi Key có <b>ví Coin riêng & lượt vượt link riêng</b>. Nhập Key định dạng <b>Tk********</b> bên dưới để chuyển đổi giữa các Key.
+      </p>
+
+      <div class="bot-chat" id="botChat">
+        <div class="msg-bot"><b>[NOA BOT]:</b> Xin chào! Nhập mã Key để đăng nhập ví Coin riêng của Key đó. Mỗi Key có số dư Coin & lượt vượt link hoàn toàn độc lập.</div>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="keyInput" placeholder="Nhập key (VD: Tk42tZ2NT3)..." autocomplete="off">
+        <button class="btn" onclick="verifyKeyInput()">ĐĂNG NHẬP KEY</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>DANH SÁCH KEY & VÍ COIN TỪNG KEY</span></div>
+      <p class="card-sub">Coin thuộc về từng Key riêng biệt. Bấm <b>Chuyển Key</b> để dùng ví Coin và lượt vượt riêng của Key đó.</p>
+      <div id="ownedKeysList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: KIẾM COIN -->
+  <section id="tab-earn" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>VƯỢT LINK KIẾM COIN</span>
+        <span class="badge-gold badge">5 - 10 COIN</span>
+      </div>
+      <p class="card-sub">
+        Đang cày Coin cho: <b id="earnTargetKeyLabel" style="color:var(--gold);">Ví Tạm</b>.<br>
+        Bấm <b>VƯỢT LINK</b> để sang trang rút gọn (Link4m / Layma). Chỉ khi vượt link thật thành công và được trang rút gọn tự chuyển hướng sang <b>NOA COIN</b> (kèm mã xác nhận) thì hệ thống mới cộng Coin.
+      </p>
+
+      <div class="timer-banner">
+        <span>Reset lượt vượt riêng của từng Key lúc <b>00:00</b></span>
+        <span id="countdownText" style="font-weight:700; font-family:monospace;">--:--:--</span>
+      </div>
+
+      <div id="earnLinksList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: NHẬP GIFTCODE -->
+  <section id="tab-giftcode" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>NHẬP MÃ GIFTCODE NHẬN COIN</span>
+        <span class="badge-success badge">MIỄN PHÍ</span>
+      </div>
+      <p class="card-sub">
+        Nhập mã Giftcode do Admin OP phát để nhận thêm Coin trực tiếp vào ví của Key đang đăng nhập (<b id="giftTargetKeyLabel" style="color:var(--gold);">Ví Tạm</b>).
+      </p>
+
+      <div class="input-group">
+        <input type="text" id="giftcodeInput" placeholder="Nhập mã Giftcode (VD: NOANEW)..." autocomplete="off" style="text-transform:uppercase;">
+        <button class="btn btn-success" onclick="redeemGiftcode()">NHẬN QUÀ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>LỊCH SỬ NHẬP CODE CỦA KEY NÀY</span></div>
+      <div id="usedGiftHistory"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BẢN HACK / EXECUTOR (ĐỒNG GIÁ 2 COIN) -->
+  <section id="tab-hacks" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>KHO BẢN HACK / EXECUTOR</span>
+        <span class="badge-gold badge">ĐỒNG GIÁ 2 COIN</span>
+      </div>
+      <p class="card-sub" id="hackGateNote">
+        Tổng hợp các Executor & Client Roblox ổn định (Delta X, Fluxus, Arceus X, Codex...). Mở khóa chỉ <b>2 Coin</b> cho mỗi bản.
+      </p>
+      <div id="hacksList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SCRIPT ROBLOX -->
+  <section id="tab-scripts" class="section">
+    <div class="card">
+      <div class="card-title"><span>KHO SCRIPT ROBLOX</span></div>
+      <p class="card-sub" id="scriptGateNote">
+        Yêu cầu kích hoạt Key ở NOA Bot để mở khóa và sao chép Script.
+      </p>
+      <div id="scriptsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: MUA KEY -->
+  <section id="tab-buykey" class="section">
+    <div class="card">
+      <div class="card-title"><span>CỬA HÀNG KEY NOA</span></div>
+      <p class="card-sub">
+        Mua Key mới bằng số Coin hiện có. Mỗi Key tạo ra sẽ sở hữu <b>số dư Coin độc lập</b> và <b>lượt vượt link mới hoàn toàn</b>.
+      </p>
+      <div id="keyShopList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: ĐỔI RB -->
+  <section id="tab-robux" class="section">
+    <div class="card">
+      <div class="card-title"><span>ĐỔI COIN LẤY RB (ROBUX)</span></div>
+      <p class="card-sub">
+        Trừ trực tiếp vào ví Coin của Key đang đăng nhập. Yêu cầu đã nhập Key hợp lệ tại NOA Bot.
+      </p>
+
+      <div style="margin-bottom:12px;">
+        <input type="text" id="robloxUserInput" placeholder="Nhập Tên tài khoản Roblox (Username) của bạn...">
+      </div>
+
+      <div id="rbPackagesList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>LỊCH SỬ ĐỔI RB</span></div>
+      <div id="rbHistoryList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 8: BANANA PREMIUM STYLE ADMIN HUB (CHỈ HIỆN KHI NHẬP KEY OP) -->
+  <section id="tab-admin" class="section">
+    <div class="banana-hub">
+      <div class="banana-topbar">
+        <div class="banana-logo">
+          <span>BANANA OP HUB</span>
+          <span class="banana-pill">v7.0 PREMIUM</span>
+        </div>
+        <span class="banana-pill" style="color:#86efac; border-color:rgba(74,222,128,0.4); background:rgba(34,197,94,0.14);">ROOT: ACTIVE</span>
+      </div>
+
+      <div class="banana-tabs">
+        <button class="btab-btn active" onclick="playClickSfx(); switchBananaTab('wallet', this)">⚡ VÍ & KEY</button>
+        <button class="btab-btn" onclick="playClickSfx(); switchBananaTab('hacks', this)">🛠 HACK (2C)</button>
+        <button class="btab-btn" onclick="playClickSfx(); switchBananaTab('scripts', this)">📜 SCRIPT</button>
+        <button class="btab-btn" onclick="playClickSfx(); switchBananaTab('gift', this)">🎁 GIFTCODE</button>
+        <button class="btab-btn" onclick="playClickSfx(); switchBananaTab('linkrb', this)">🔗 LINK & RB</button>
+        <button class="btab-btn" onclick="playClickSfx(); switchBananaTab('manage', this)">🗂 QUẢN LÝ</button>
+      </div>
+
+      <div class="banana-body">
+        <!-- SUB-TAB 1: VÍ COIN & TẠO KEY -->
+        <div id="btab-wallet" class="btab-pane active">
+          <div class="hub-box">
+            <div class="hub-box-title">
+              <span>ĐIỀU CHỈNH COIN VÍ ĐANG DÙNG</span>
+              <span id="opCurrentWalletBadge" style="color:var(--primary); font-family:monospace;">--</span>
+            </div>
+            <div class="grid-3" style="margin-bottom:8px;">
+              <button class="btn btn-success" onclick="adminAdjustActiveCoins(10)">+10 Coin</button>
+              <button class="btn btn-gold" onclick="adminAdjustActiveCoins(100)">+100 Coin</button>
+              <button class="btn btn-gold" onclick="adminAdjustActiveCoins(1000)">+1000 Coin</button>
+            </div>
+            <div class="grid-3">
+              <button class="btn btn-danger" onclick="adminAdjustActiveCoins(-10)">-10 Coin</button>
+              <button class="btn btn-danger" onclick="adminAdjustActiveCoins(-100)">-100 Coin</button>
+              <button class="btn btn-outline" onclick="adminSetExactCoins()">Đặt số Coin</button>
+            </div>
+          </div>
+
+          <div class="hub-box">
+            <div class="hub-box-title"><span>TẠO KEY MỚI & TỰ CỘNG COIN SẴN</span></div>
+            <div class="grid-2" style="margin-bottom:8px;">
+              <select id="adminNewKeyTier">
+                <option value="Normal key">Normal key</option>
+                <option value="YC Legend key">YC Legend key</option>
+                <option value="TG SUPER KEY">TG SUPER KEY</option>
+                <option value="TKT celestial key">TKT celestial key</option>
+                <option value="Gift Key (Admin cấp)">Gift Key (Admin cấp)</option>
+              </select>
+              <input type="number" id="adminNewKeyCoins" value="50" min="0" placeholder="Số Coin cộng sẵn...">
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="adminCreateKeyWithCoins()">+ TẠO KEY & CỘNG COIN NGAY</button>
+            <div id="adminGiftOutput" class="code-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: BẢN HACK / EXECUTOR -->
+        <div id="btab-hacks" class="btab-pane">
+          <div class="hub-box">
+            <div class="hub-box-title"><span>THÊM BẢN HACK / EXECUTOR (MẶC ĐỊNH 2 COIN)</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <input type="text" id="opHackName" placeholder="Tên bản Hack (VD: Delta X v2.652 Android)">
+              <div class="grid-2">
+                <select id="opHackPlatform">
+                  <option value="Android / Mobile">Android / Mobile</option>
+                  <option value="PC / Windows">PC / Windows</option>
+                  <option value="iOS">iOS</option>
+                </select>
+                <input type="number" id="opHackPrice" value="2" min="0" placeholder="Giá Coin (mặc định 2)">
+              </div>
+              <input type="text" id="opHackTag" placeholder="Trạng thái / Ghi chú (VD: Keyless • Ổn định)">
+              <input type="text" id="opHackLink" placeholder="Link tải APK / IPA hoặc Loadstring...">
+              <button class="btn btn-gold" onclick="opAddHack()">+ THÊM BẢN HACK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: SCRIPT ROBLOX -->
+        <div id="btab-scripts" class="btab-pane">
+          <div class="hub-box">
+            <div class="hub-box-title"><span>THÊM SCRIPT ROBLOX MỚI</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <input type="text" id="newScriptName" placeholder="Tên Script (VD: Redz Hub Blox Fruits)">
+              <input type="number" id="newScriptPrice" placeholder="Giá Coin (VD: 30)" min="0">
+              <textarea id="newScriptCode" rows="3" placeholder='Dán mã loadstring(game:HttpGet("..."))()'></textarea>
+              <button class="btn btn-success" onclick="adminAddScript()">+ THÊM SCRIPT VÀO KHO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: GIFTCODE -->
+        <div id="btab-gift" class="btab-pane">
+          <div class="hub-box">
+            <div class="hub-box-title"><span>TẠO GIFTCODE NHẬN COIN</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="grid-2">
+                <input type="text" id="opGiftCodeName" placeholder="Mã Code (VD: NOA2026)" style="text-transform:uppercase;">
+                <input type="number" id="opGiftCodeCoins" placeholder="Coin thưởng (VD: 20)" min="1">
+              </div>
+              <div class="grid-2">
+                <input type="number" id="opGiftCodeMaxUses" placeholder="Tổng lượt dùng" value="50" min="1">
+                <button class="btn btn-success" onclick="opAddGiftcode()">+ TẠO GIFTCODE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5: LINK ĐÍCH & GÓI RB -->
+        <div id="btab-linkrb" class="btab-pane">
+          <div class="hub-box">
+            <div class="hub-box-title"><span>LINK ĐÍCH BẢO MẬT (DÁN VÀO LINK4M / LAYMA)</span></div>
+            <div class="code-box" id="secretDestUrlBox" style="color:var(--gold); font-size:11px; margin-top:0;"></div>
+            <button class="btn btn-outline" style="margin:8px 0 12px; width:100%;" onclick="copySecretDestUrl()">SAO CHÉP LINK ĐÍCH BẢO MẬT</button>
+
+            <div class="hub-box-title"><span>THÊM LINK RÚT GỌN MỚI</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <input type="text" id="opLinkName" placeholder="Tên Link (VD: Link4m, Layma...)">
+              <input type="url" id="opLinkUrl" placeholder="Dán link rút gọn https://... vào đây">
+              <div class="grid-2">
+                <select id="opLinkUses">
+                  <option value="1">1 lần / ngày</option>
+                  <option value="2" selected>2 lần / ngày</option>
+                  <option value="3">3 lần / ngày</option>
+                  <option value="5">5 lần / ngày</option>
+                  <option value="10">10 lần / ngày</option>
+                </select>
+                <select id="opLinkCoins">
+                  <option value="5-10" selected>5 - 10 Coin</option>
+                  <option value="5-5">Cố định 5 Coin</option>
+                  <option value="8-8">Cố định 8 Coin</option>
+                  <option value="10-10">Cố định 10 Coin</option>
+                </select>
+              </div>
+              <button class="btn btn-success" onclick="opAddNewLink()">+ THÊM LINK VƯỢT</button>
+            </div>
+          </div>
+
+          <div class="hub-box">
+            <div class="hub-box-title"><span>THÊM GÓI ĐỔI RB MỚI</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <input type="text" id="newRbTitle" placeholder="Tên gói RB (VD: Gói VIP 500 Coin -> 150 RB)">
+              <div class="grid-2">
+                <input type="number" id="newRbPrice" placeholder="Giá Coin (VD: 500)" min="0">
+                <input type="text" id="newRbReward" placeholder="RB nhận (VD: 150 RB)">
+              </div>
+              <button class="btn btn-gold" onclick="adminAddRbPackage()">+ THÊM GÓI RB</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 6: QUẢN LÝ TOÀN BỘ (THÊM / SỬA GIÁ / XÓA / TĂNG GIẢM COIN) -->
+        <div id="btab-manage" class="btab-pane">
+          <div class="hub-box">
+            <div class="hub-box-title"><span>QUẢN LÝ MỤC, GIÁ COIN & XÓA NHANH</span></div>
+            <div id="adminManageList"></div>
+          </div>
+        </div>
+
+        <!-- BANANA EXECUTION LOG -->
+        <div class="hub-box" style="margin-bottom:0;">
+          <div class="hub-box-title">
+            <span>BANANA OP CONSOLE LOG</span>
+            <button class="btn btn-outline" style="padding:3px 8px; font-size:10.5px;" onclick="clearOpLog()">Xóa log</button>
+          </div>
+          <div class="hub-console" id="bananaOpLog">[BANANA OP] Ready. All modules initialized.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const OP_KEY = "Tk28trang10tk";
+  const STORAGE_KEY = "noa_key_system_v2";
+  const BYPASS_TOKEN_KEY = "noa_active_bypass_session_v3";
+  const GUEST_WALLET_ID = "__GUEST__";
+  const GATE_SECRET_CODE = "NOA_PASS_2026";
+
+  // ====== ÂM THANH WEB AUDIO API (KHÔNG CẦN FILE NGOÀI) ======
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playClickSfx() {
+    playTone(640, 0.055, "triangle", 0.05, 0);
+  }
+
+  function playSuccessSfx() {
+    playTone(587.33, 0.09, "sine", 0.08, 0);
+    playTone(880, 0.14, "sine", 0.09, 0.08);
+  }
+
+  function playCoinSfx() {
+    playTone(987.77, 0.08, "sine", 0.08, 0);
+    playTone(1318.51, 0.16, "triangle", 0.09, 0.075);
+  }
+
+  function playErrorSfx() {
+    playTone(240, 0.12, "sawtooth", 0.06, 0);
+    playTone(180, 0.14, "sawtooth", 0.06, 0.1);
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById("soundToggleBtn");
+    btn.textContent = soundEnabled ? "🔊" : "🔇";
+    btn.classList.toggle("muted", !soundEnabled);
+    if (soundEnabled) playSuccessSfx();
+    showToast(soundEnabled ? "Đã bật âm thanh hệ thống!" : "Đã tắt âm thanh!");
+  }
+
+  const KEY_TIERS = [
+    { id: "normal", name: "Normal key", price: 50, desc: "Mở khóa truy cập NOA Bot, kho Hack/Script & đổi RB cơ bản." },
+    { id: "legend", name: "YC Legend key", price: 300, desc: "Hạng Legend VIP — Ưu tiên duyệt đơn RB nhanh." },
+    { id: "super", name: "TG SUPER KEY", price: 999, desc: "Hạng Super — Đặc quyền cao cấp toàn hệ thống." },
+    { id: "celestial", name: "TKT celestial key", price: 1250, desc: "Hạng tối thượng — Danh hiệu Celestial độc quyền." }
+  ];
+
+  const DEFAULT_DATA = {
+    isAuthenticated: false,
+    isOP: false,
+    activeKey: null,
+    activeTier: null,
+    ownedKeys: [],
+    lastResetDate: new Date().toLocaleDateString("en-CA"),
+    wallets: {
+      "__GUEST__": { coins: 0, dailyUsed: {}, unlockedScripts: [], unlockedHacks: [], usedGiftcodes: [] }
+    },
+    dailyLinks: [
+      { id: "link4m", name: "Link4m", min: 5, max: 10, maxUses: 2, url: "https://link4m.com/" },
+      { id: "layma", name: "Layma", min: 5, max: 10, maxUses: 2, url: "https://layma.net/" }
+    ],
+    giftcodes: [
+      { id: "gc_welcome", code: "NOANEW", coins: 10, maxUses: 100, usedCount: 0 }
+    ],
+    hacks: [
+      {
+        id: "hk_deltax",
+        name: "Delta X Executor (Latest)",
+        platform: "Android / Mobile",
+        price: 2,
+        tag: "Ổn định • Hỗ trợ script nặng mượt",
+        link: "https://deltaexploits.gg/"
+      },
+      {
+        id: "hk_fluxus",
+        name: "Fluxus Executor Mobile",
+        platform: "Android / Mobile",
+        price: 2,
+        tag: "Nhẹ máy • Dễ vượt key",
+        link: "https://fluxteam.net/"
+      },
+      {
+        id: "hk_arceus",
+        name: "Arceus X Neo",
+        platform: "Android / iOS",
+        price: 2,
+        tag: "Giao diện trực quan • Auto Execute",
+        link: "https://spdmteam.com/"
+      },
+      {
+        id: "hk_codex",
+        name: "Codex Executor",
+        platform: "Android / iOS",
+        price: 2,
+        tag: "Tương thích cao • Ít crash",
+        link: "https://codex.lol/"
+      }
+    ],
+    scripts: [
+      {
+        id: "sc_banana",
+        name: "Script Banana Premium (No Key)",
+        price: 50,
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/v5.luau"))()'
+      },
+      {
+        id: "sc_teddy",
+        name: "Script Teddy Hub",
+        price: 25,
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub.lua"))()'
+      }
+    ],
+    rbPackages: [
+      { id: "rb_1", title: "Gói Khởi Đầu (55 - 100 Coin)", price: 55, reward: "10 RB" },
+      { id: "rb_2", title: "Gói Trung Cấp (145 - 300 Coin)", price: 145, reward: "30 RB" },
+      { id: "rb_3", title: "Gói Cao Cấp (300 - 670 Coin)", price: 300, reward: "80 RB" }
+    ],
+    rbHistory: []
+  };
+
+  function getTodayKey() {
+    return new Date().toLocaleDateString("en-CA");
+  }
+
+  function ensureWallet(data, walletId) {
+    if (!data.wallets) data.wallets = {};
+    if (!data.wallets[walletId]) {
+      data.wallets[walletId] = { coins: 0, dailyUsed: {}, unlockedScripts: [], unlockedHacks: [], usedGiftcodes: [] };
+    }
+    const w = data.wallets[walletId];
+    if (!w.dailyUsed) w.dailyUsed = {};
+    if (!w.unlockedScripts) w.unlockedScripts = [];
+    if (!w.unlockedHacks) w.unlockedHacks = [];
+    if (!w.usedGiftcodes) w.usedGiftcodes = [];
+    return w;
+  }
+
+  function getActiveWalletId(data = appData) {
+    return (data.isAuthenticated && data.activeKey) ? data.activeKey : GUEST_WALLET_ID;
+  }
+
+  function getCurrentWallet() {
+    return ensureWallet(appData, getActiveWalletId(appData));
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      const merged = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
+      if (!Array.isArray(merged.hacks)) merged.hacks = JSON.parse(JSON.stringify(DEFAULT_DATA.hacks));
+      if (!Array.isArray(merged.giftcodes)) merged.giftcodes = JSON.parse(JSON.stringify(DEFAULT_DATA.giftcodes));
+
+      ensureWallet(merged, GUEST_WALLET_ID);
+      if (merged.activeKey) ensureWallet(merged, merged.activeKey);
+
+      const today = getTodayKey();
+      if (merged.lastResetDate !== today) {
+        merged.lastResetDate = today;
+        Object.keys(merged.wallets).forEach(wId => {
+          merged.wallets[wId].dailyUsed = {};
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      }
+      return merged;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+  }
+
+  let appData = loadData();
+  let opLogs = ["[BANANA OP] Ready. All modules initialized."];
+
+  function pushOpLog(text) {
+    const time = new Date().toLocaleTimeString("vi-VN");
+    opLogs.unshift(`[${time}] ${text}`);
+    if (opLogs.length > 30) opLogs.pop();
+    const box = document.getElementById("bananaOpLog");
+    if (box) box.innerHTML = opLogs.map(line => `<div>${escapeHtml(line)}</div>`).join("");
+  }
+
+  function clearOpLog() {
+    playClickSfx();
+    opLogs = ["[BANANA OP] Console cleared."];
+    const box = document.getElementById("bananaOpLog");
+    if (box) box.innerHTML = `<div>${escapeHtml(opLogs[0])}</div>`;
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    renderAll();
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) {
+      appData = loadData();
+      renderAll();
+    }
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2800);
+  }
+
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("active");
+  }
+
+  function switchTab(tabId, el) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    if (el) el.classList.add("active");
+
+    if (document.getElementById("sidebar").classList.contains("open")) {
+      toggleMenu();
+    }
+  }
+
+  function switchBananaTab(subId, btnEl) {
+    document.querySelectorAll(".btab-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById("btab-" + subId).classList.add("active");
+    document.querySelectorAll(".btab-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+  }
+
+  function generateTkKey() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let randomPart = "";
+    for (let i = 0; i < 8; i++) {
+      randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return "Tk" + randomPart;
+  }
+
+  function appendBotChat(type, text) {
+    const box = document.getElementById("botChat");
+    const div = document.createElement("div");
+    div.className = type === "user" ? "msg-user" : (type === "sys" ? "msg-sys" : "msg-bot");
+    div.innerHTML = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function verifyKeyInput() {
+    const input = document.getElementById("keyInput");
+    const code = input.value.trim();
+    if (!code) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập mã Key!");
+    }
+
+    appendBotChat("user", `<b>[BẠN]:</b> ${escapeHtml(code)}`);
+    input.value = "";
+
+    if (code === OP_KEY) {
+      appData.isAuthenticated = true;
+      appData.isOP = true;
+      appData.activeKey = OP_KEY;
+      appData.activeTier = "BANANA OP ROOT";
+      const w = ensureWallet(appData, OP_KEY);
+      saveData();
+      playSuccessSfx();
+      pushOpLog(`Authenticated OP key (${OP_KEY}). Balance: ${w.coins} Coin.`);
+      appendBotChat("bot", `<b>[NOA BOT]:</b> XÁC NHẬN BANANA OP HUB! Ví riêng của OP hiện có <b>${w.coins} Coin</b>.`);
+      showToast("Đã mở khóa BANANA OP HUB!");
+      return;
+    }
+
+    const keyRegex = /^Tk[A-Za-z0-9]{8}$/;
+    if (!keyRegex.test(code)) {
+      playErrorSfx();
+      appendBotChat("bot", `<b>[NOA BOT]:</b> Sai định dạng Key! Key hợp lệ phải bắt đầu bằng <b>Tk</b> kèm 8 ký tự (VD: Tk42tZ2NT3).`);
+      return;
+    }
+
+    const found = appData.ownedKeys.find(k => k.code === code);
+    if (found) {
+      appData.isAuthenticated = true;
+      appData.isOP = false;
+      appData.activeKey = found.code;
+      appData.activeTier = found.tier;
+      const w = ensureWallet(appData, found.code);
+      saveData();
+      playSuccessSfx();
+      appendBotChat("bot", `<b>[NOA BOT]:</b> Đã chuyển sang ví Key <code>${found.code}</code> (<b>${found.tier}</b>) — Số dư: <b>${w.coins} Coin</b>.`);
+      showToast(`Đã chuyển sang Key ${found.code} (${w.coins} Coin)!`);
+    } else {
+      playErrorSfx();
+      appendBotChat("bot", `<b>[NOA BOT]:</b> Key <code>${escapeHtml(code)}</code> chưa tồn tại hoặc chưa mua trên thiết bị này.`);
+    }
+  }
+
+  function quickUseKey(code) {
+    playClickSfx();
+    document.getElementById("keyInput").value = code;
+    verifyKeyInput();
+  }
+
+  // ====== VƯỢT LINK ======
+  function startShortlinkBypass(linkId) {
+    appData = loadData();
+    const link = appData.dailyLinks.find(l => l.id === linkId);
+    if (!link) return;
+
+    const walletId = getActiveWalletId(appData);
+    const wallet = ensureWallet(appData, walletId);
+    const usedCount = wallet.dailyUsed[link.id] || 0;
+
+    if (usedCount >= link.maxUses) {
+      playErrorSfx();
+      return showToast(`Key này đã hết lượt vượt ${link.name} hôm nay!`);
+    }
+
+    playClickSfx();
+    const sessionData = {
+      token: "NOA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      walletId: walletId,
+      linkId: link.id,
+      linkName: link.name,
+      min: link.min,
+      max: link.max,
+      startedAt: Date.now()
+    };
+    localStorage.setItem(BYPASS_TOKEN_KEY, JSON.stringify(sessionData));
+    window.location.href = link.url;
+  }
+
+  // ====== NHẬP GIFTCODE ======
+  function redeemGiftcode() {
+    const input = document.getElementById("giftcodeInput");
+    const rawCode = input.value.trim().toUpperCase();
+    if (!rawCode) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập mã Giftcode!");
+    }
+
+    const gc = appData.giftcodes.find(g => g.code.toUpperCase() === rawCode);
+    if (!gc) {
+      playErrorSfx();
+      return showToast("Mã Giftcode không tồn tại hoặc đã hết hạn!");
+    }
+
+    if (gc.usedCount >= gc.maxUses) {
+      playErrorSfx();
+      return showToast("Mã Giftcode này đã hết lượt sử dụng!");
+    }
+
+    const wallet = getCurrentWallet();
+    if (wallet.usedGiftcodes.includes(gc.code)) {
+      playErrorSfx();
+      return showToast("Key/Ví này đã nhập mã Giftcode này rồi!");
+    }
+
+    wallet.coins += gc.coins;
+    wallet.usedGiftcodes.push(gc.code);
+    gc.usedCount += 1;
+    input.value = "";
+    saveData();
+    playCoinSfx();
+    showToast(`Nhập code ${gc.code} thành công! +${gc.coins} Coin vào ví.`);
+  }
+
+  // ====== MUA / MỞ BẢN HACK (ĐỒNG GIÁ 2 COIN) ======
+  function buyOrOpenHack(hackId) {
+    if (!appData.isAuthenticated) {
+      playErrorSfx();
+      return showToast("Bạn cần nhập Key tại NOA Bot trước khi mở khóa bản Hack!");
+    }
+
+    const hk = appData.hacks.find(h => h.id === hackId);
+    if (!hk) return;
+
+    const wallet = getCurrentWallet();
+    const isUnlocked = appData.isOP || wallet.unlockedHacks.includes(hk.id);
+
+    if (isUnlocked) {
+      playClickSfx();
+      if (hk.link.startsWith("http")) {
+        window.open(hk.link, "_blank");
+      } else {
+        navigator.clipboard.writeText(hk.link).then(() => {
+          showToast(`Đã sao chép "${hk.name}"!`);
+        }).catch(() => showToast("Hãy copy đường dẫn bên dưới!"));
+      }
+      return;
+    }
+
+    if (wallet.coins < hk.price) {
+      playErrorSfx();
+      return showToast(`Cần ${hk.price} Coin để mở khóa bản Hack này!`);
+    }
+
+    wallet.coins -= hk.price;
+    wallet.unlockedHacks.push(hk.id);
+    saveData();
+    playSuccessSfx();
+    showToast(`Đã mở khóa ${hk.name} (-${hk.price} Coin)! Bấm lại để Mở / Copy.`);
+  }
+
+  // ====== MUA KEY ======
+  function buyKeyTier(tierId) {
+    const tier = KEY_TIERS.find(t => t.id === tierId);
+    if (!tier) return;
+
+    const currentWallet = getCurrentWallet();
+    if (currentWallet.coins < tier.price) {
+      playErrorSfx();
+      return showToast(`Ví hiện tại thiếu ${tier.price - currentWallet.coins} Coin để mua ${tier.name}!`);
+    }
+
+    currentWallet.coins -= tier.price;
+
+    const newCode = generateTkKey();
+    ensureWallet(appData, newCode);
+
+    const record = {
+      code: newCode,
+      tier: tier.name,
+      boughtAt: new Date().toLocaleString("vi-VN")
+    };
+
+    appData.ownedKeys.unshift(record);
+    appData.isAuthenticated = true;
+    appData.isOP = false;
+    appData.activeKey = newCode;
+    appData.activeTier = tier.name;
+    saveData();
+    playSuccessSfx();
+
+    appendBotChat("sys", `<b>[HỆ THỐNG]:</b> Mua thành công <b>${tier.name}</b>! Đã tự động đăng nhập Key mới <code>${newCode}</code> (Ví riêng: 0 Coin, full lượt vượt).`);
+    showToast(`Đã tạo Key mới: ${newCode}!`);
+  }
+
+  // ====== SCRIPT ROBLOX ======
+  function buyOrCopyScript(scriptId) {
+    if (!appData.isAuthenticated) {
+      playErrorSfx();
+      return showToast("Bạn cần nhập Key tại NOA Bot trước!");
+    }
+
+    const sc = appData.scripts.find(s => s.id === scriptId);
+    if (!sc) return;
+
+    const wallet = getCurrentWallet();
+    const isUnlocked = appData.isOP || wallet.unlockedScripts.includes(sc.id);
+
+    if (isUnlocked) {
+      playClickSfx();
+      navigator.clipboard.writeText(sc.code).then(() => {
+        showToast(`Đã sao chép Script "${sc.name}"!`);
+      }).catch(() => {
+        showToast("Hãy bôi đen và copy đoạn mã bên dưới!");
+      });
+      return;
+    }
+
+    if (wallet.coins < sc.price) {
+      playErrorSfx();
+      return showToast(`Key này cần ${sc.price} Coin để mở khóa Script!`);
+    }
+
+    wallet.coins -= sc.price;
+    wallet.unlockedScripts.push(sc.id);
+    saveData();
+    playSuccessSfx();
+    showToast(`Đã mở khóa ${sc.name} cho Key ${appData.activeKey}! Bấm lại để Copy.`);
+  }
+
+  // ====== ĐỔI RB ======
+  function redeemRb(pkgId) {
+    if (!appData.isAuthenticated) {
+      playErrorSfx();
+      return showToast("Bạn cần nhập Key tại NOA Bot để đổi RB!");
+    }
+
+    const username = document.getElementById("robloxUserInput").value.trim();
+    if (!username) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập Tên tài khoản Roblox trước!");
+    }
+
+    const pkg = appData.rbPackages.find(p => p.id === pkgId);
+    if (!pkg) return;
+
+    const wallet = getCurrentWallet();
+    if (wallet.coins < pkg.price) {
+      playErrorSfx();
+      return showToast(`Key này không đủ Coin! Cần ${pkg.price} Coin.`);
+    }
+
+    wallet.coins -= pkg.price;
+    appData.rbHistory.unshift({
+      id: "RB-" + Math.floor(1000 + Math.random() * 9000),
+      keyUsed: appData.activeKey,
+      username: username,
+      reward: pkg.reward,
+      cost: pkg.price,
+      time: new Date().toLocaleString("vi-VN"),
+      status: "Đang xử lý"
+    });
+    saveData();
+    playSuccessSfx();
+    showToast(`Đã gửi yêu cầu đổi ${pkg.reward} cho ${username}!`);
+  }
+
+  // ====== BANANA OP HUB FUNCTIONS ======
+  function getSecretCoinDestinationUrl() {
+    try {
+      const base = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
+      if (base.startsWith("http")) {
+        return `${base}noa-coin.html?gate=${GATE_SECRET_CODE}`;
+      }
+    } catch (e) {}
+    return `https://tenwebcuaban.com/noa-coin.html?gate=${GATE_SECRET_CODE}`;
+  }
+
+  function copySecretDestUrl() {
+    playClickSfx();
+    const url = getSecretCoinDestinationUrl();
+    navigator.clipboard.writeText(url).then(() => {
+      pushOpLog("Copied protected destination URL.");
+      showToast("Đã sao chép Link đích bảo mật!");
+    }).catch(() => {
+      showToast("Hãy copy đường dẫn trong khung vàng!");
+    });
+  }
+
+  function adminAdjustActiveCoins(delta) {
+    if (!appData.isOP) return;
+    const wallet = getCurrentWallet();
+    const prev = wallet.coins;
+    wallet.coins = Math.max(0, wallet.coins + delta);
+    saveData();
+    if (delta >= 0) playCoinSfx(); else playClickSfx();
+    const sign = delta >= 0 ? `+${delta}` : `${delta}`;
+    pushOpLog(`Adjusted ${getActiveWalletId(appData)} coins (${sign}): ${prev} -> ${wallet.coins}`);
+    showToast(`Ví ${getActiveWalletId(appData)}: ${sign} Coin (Còn ${wallet.coins})`);
+  }
+
+  function adminSetExactCoins() {
+    if (!appData.isOP) return;
+    playClickSfx();
+    const wallet = getCurrentWallet();
+    const valStr = prompt("Nhập số Coin chính xác cho ví đang dùng:", String(wallet.coins));
+    if (valStr === null) return;
+    const val = parseInt(valStr, 10);
+    if (isNaN(val) || val < 0) {
+      playErrorSfx();
+      return showToast("Số Coin không hợp lệ!");
+    }
+    wallet.coins = val;
+    saveData();
+    playCoinSfx();
+    pushOpLog(`Set exact coins for ${getActiveWalletId(appData)} = ${val}`);
+    showToast(`Đã đặt số dư thành ${val} Coin!`);
+  }
+
+  function adminCreateKeyWithCoins() {
+    if (!appData.isOP) return;
+    const tierName = document.getElementById("adminNewKeyTier").value;
+    const presetCoins = parseInt(document.getElementById("adminNewKeyCoins").value, 10);
+    const initialCoins = isNaN(presetCoins) || presetCoins < 0 ? 0 : presetCoins;
+
+    const giftCode = generateTkKey();
+    const newWallet = ensureWallet(appData, giftCode);
+    newWallet.coins = initialCoins;
+
+    appData.ownedKeys.unshift({
+      code: giftCode,
+      tier: tierName,
+      boughtAt: new Date().toLocaleString("vi-VN")
+    });
+    saveData();
+    playSuccessSfx();
+
+    const out = document.getElementById("adminGiftOutput");
+    out.style.display = "block";
+    out.innerHTML = `Key mới: <b style="color:var(--gold); font-size:13px;">${giftCode}</b> (${tierName}) — Coin sẵn: <b style="color:var(--success);">${initialCoins} Coin</b>`;
+    pushOpLog(`Generated key ${giftCode} [${tierName}] with ${initialCoins} Coin.`);
+    showToast(`Đã tạo Key ${giftCode} (${initialCoins} Coin)!`);
+  }
+
+  function adminAdjustOwnedKeyCoins(code, delta) {
+    if (!appData.isOP) return;
+    const w = ensureWallet(appData, code);
+    const prev = w.coins;
+    w.coins = Math.max(0, w.coins + delta);
+    saveData();
+    if (delta >= 0) playCoinSfx(); else playClickSfx();
+    const sign = delta >= 0 ? `+${delta}` : `${delta}`;
+    pushOpLog(`Key ${code} coin ${sign}: ${prev} -> ${w.coins}`);
+    showToast(`Key ${code}: ${sign} Coin (Tổng ${w.coins})`);
+  }
+
+  function opAddGiftcode() {
+    if (!appData.isOP) return;
+    const code = document.getElementById("opGiftCodeName").value.trim().toUpperCase();
+    const coins = parseInt(document.getElementById("opGiftCodeCoins").value, 10);
+    const maxUses = parseInt(document.getElementById("opGiftCodeMaxUses").value, 10);
+
+    if (!code || isNaN(coins) || coins <= 0 || isNaN(maxUses) || maxUses <= 0) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập đủ Mã code, Coin và Lượt dùng!");
+    }
+    if (appData.giftcodes.some(g => g.code.toUpperCase() === code)) {
+      playErrorSfx();
+      return showToast("Mã Giftcode này đã tồn tại!");
+    }
+
+    appData.giftcodes.unshift({
+      id: "gc_" + Date.now(),
+      code,
+      coins,
+      maxUses,
+      usedCount: 0
+    });
+
+    document.getElementById("opGiftCodeName").value = "";
+    document.getElementById("opGiftCodeCoins").value = "";
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Added giftcode ${code} (+${coins} Coin, max ${maxUses}).`);
+    showToast(`Đã tạo Giftcode ${code} (+${coins} Coin)!`);
+  }
+
+  function opAddHack() {
+    if (!appData.isOP) return;
+    const name = document.getElementById("opHackName").value.trim();
+    const platform = document.getElementById("opHackPlatform").value;
+    const priceRaw = parseInt(document.getElementById("opHackPrice").value, 10);
+    const price = isNaN(priceRaw) || priceRaw < 0 ? 2 : priceRaw;
+    const tag = document.getElementById("opHackTag").value.trim() || "Bản cập nhật mới";
+    const link = document.getElementById("opHackLink").value.trim();
+
+    if (!name || !link) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập Tên bản hack và Link / mã!");
+    }
+
+    appData.hacks.unshift({
+      id: "hk_" + Date.now(),
+      name,
+      platform,
+      price,
+      tag,
+      link
+    });
+
+    document.getElementById("opHackName").value = "";
+    document.getElementById("opHackTag").value = "";
+    document.getElementById("opHackLink").value = "";
+    document.getElementById("opHackPrice").value = "2";
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Added hack "${name}" (${price} Coin).`);
+    showToast(`Đã thêm bản Hack "${name}" (${price} Coin)!`);
+  }
+
+  function opAddNewLink() {
+    if (!appData.isOP) return;
+    const name = document.getElementById("opLinkName").value.trim();
+    const url = document.getElementById("opLinkUrl").value.trim();
+    const maxUses = parseInt(document.getElementById("opLinkUses").value, 10);
+    const coinRange = document.getElementById("opLinkCoins").value.split("-");
+    const min = parseInt(coinRange[0], 10);
+    const max = parseInt(coinRange[1], 10);
+
+    if (!name) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập tên Link!");
+    }
+    if (!url.startsWith("https://") && !url.startsWith("http://")) {
+      playErrorSfx();
+      return showToast("Link vượt phải bắt đầu bằng https:// !");
+    }
+
+    appData.dailyLinks.push({
+      id: "lnk_" + Date.now(),
+      name,
+      url,
+      min,
+      max,
+      maxUses
+    });
+
+    document.getElementById("opLinkName").value = "";
+    document.getElementById("opLinkUrl").value = "";
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Added shortlink "${name}" (${maxUses}/day, ${min}-${max} Coin).`);
+    showToast(`Đã thêm "${name}"!`);
+  }
+
+  function adminAddScript() {
+    if (!appData.isOP) return;
+    const name = document.getElementById("newScriptName").value.trim();
+    const price = parseInt(document.getElementById("newScriptPrice").value, 10);
+    const code = document.getElementById("newScriptCode").value.trim();
+
+    if (!name || isNaN(price) || price < 0 || !code) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập đầy đủ Tên, Giá và Code Script!");
+    }
+
+    appData.scripts.push({
+      id: "sc_" + Date.now(),
+      name,
+      price,
+      code
+    });
+
+    document.getElementById("newScriptName").value = "";
+    document.getElementById("newScriptPrice").value = "";
+    document.getElementById("newScriptCode").value = "";
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Added script "${name}" (${price} Coin).`);
+    showToast(`Đã thêm Script "${name}" (${price} Coin)!`);
+  }
+
+  function adminAddRbPackage() {
+    if (!appData.isOP) return;
+    const title = document.getElementById("newRbTitle").value.trim();
+    const price = parseInt(document.getElementById("newRbPrice").value, 10);
+    const reward = document.getElementById("newRbReward").value.trim();
+
+    if (!title || isNaN(price) || price < 0 || !reward) {
+      playErrorSfx();
+      return showToast("Vui lòng nhập đầy đủ thông tin gói RB!");
+    }
+
+    appData.rbPackages.push({
+      id: "rb_" + Date.now(),
+      title,
+      price,
+      reward
+    });
+
+    document.getElementById("newRbTitle").value = "";
+    document.getElementById("newRbPrice").value = "";
+    document.getElementById("newRbReward").value = "";
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Added RB package "${title}" (${price} Coin -> ${reward}).`);
+    showToast(`Đã thêm gói ${reward} (${price} Coin)!`);
+  }
+
+  function adminEditPrice(type, id) {
+    if (!appData.isOP) return;
+    playClickSfx();
+    const newPriceStr = prompt("Nhập giá Coin mới:");
+    if (newPriceStr === null) return;
+    const newPrice = parseInt(newPriceStr, 10);
+    if (isNaN(newPrice) || newPrice < 0) {
+      playErrorSfx();
+      return showToast("Giá không hợp lệ!");
+    }
+
+    if (type === "hack") {
+      const item = appData.hacks.find(h => h.id === id);
+      if (item) item.price = newPrice;
+    } else if (type === "script") {
+      const item = appData.scripts.find(s => s.id === id);
+      if (item) item.price = newPrice;
+    } else if (type === "rb") {
+      const item = appData.rbPackages.find(r => r.id === id);
+      if (item) item.price = newPrice;
+    }
+    saveData();
+    playSuccessSfx();
+    pushOpLog(`Updated ${type} [${id}] price -> ${newPrice} Coin.`);
+    showToast("Đã cập nhật giá mới!");
+  }
+
+  function adminDeleteItem(type, id) {
+    if (!appData.isOP) return;
+    if (type === "hack") {
+      appData.hacks = appData.hacks.filter(h => h.id !== id);
+    } else if (type === "giftcode") {
+      appData.giftcodes = appData.giftcodes.filter(g => g.id !== id);
+    } else if (type === "link") {
+      appData.dailyLinks = appData.dailyLinks.filter(l => l.id !== id);
+    } else if (type === "script") {
+      appData.scripts = appData.scripts.filter(s => s.id !== id);
+    } else if (type === "rb") {
+      appData.rbPackages = appData.rbPackages.filter(r => r.id !== id);
+    } else if (type === "key") {
+      appData.ownedKeys = appData.ownedKeys.filter(k => k.code !== id);
+    }
+    saveData();
+    playClickSfx();
+    pushOpLog(`Deleted ${type} [${id}].`);
+    showToast("Đã xóa mục khỏi hệ thống!");
+  }
+
+  function updateMidnightCountdown() {
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+
+    const diff = midnight - now;
+    if (diff <= 1000) {
+      appData = loadData();
+      renderAll();
+    }
+
+    const hrs = String(Math.floor(diff / 3600000)).padStart(2, "0");
+    const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    const el = document.getElementById("countdownText");
+    if (el) el.textContent = `${hrs}:${mins}:${secs}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function renderAll() {
+    const currentWallet = getCurrentWallet();
+    document.getElementById("coinDisplay").textContent = currentWallet.coins;
+
+    const headerKeyTag = document.getElementById("headerKeyTag");
+    const gateBadge = document.getElementById("gateBadge");
+    const activeKeyInfo = document.getElementById("activeKeyInfo");
+    const botRoleBadge = document.getElementById("botRoleBadge");
+    const adminNav = document.getElementById("adminNav");
+    const earnTargetKeyLabel = document.getElementById("earnTargetKeyLabel");
+    const giftTargetKeyLabel = document.getElementById("giftTargetKeyLabel");
+
+    if (appData.isAuthenticated && appData.activeKey) {
+      headerKeyTag.textContent = `[${appData.activeKey}]`;
+      headerKeyTag.style.color = "var(--primary)";
+      gateBadge.textContent = "ĐÃ MỞ";
+      gateBadge.style.background = "rgba(16, 185, 129, 0.2)";
+      gateBadge.style.color = "var(--success)";
+      activeKeyInfo.style.color = "var(--success)";
+      activeKeyInfo.innerHTML = `${escapeHtml(appData.activeTier)}<br><span style="color:var(--gold); font-family:monospace;">${escapeHtml(appData.activeKey)} (${currentWallet.coins} Coin)</span>`;
+      botRoleBadge.textContent = appData.isOP ? "BANANA OP" : "VERIFIED";
+      earnTargetKeyLabel.textContent = `${appData.activeKey} (${currentWallet.coins} Coin)`;
+      giftTargetKeyLabel.textContent = `${appData.activeKey} (${currentWallet.coins} Coin)`;
+    } else {
+      headerKeyTag.textContent = "[VÍ TẠM]";
+      headerKeyTag.style.color = "var(--text-muted)";
+      gateBadge.textContent = "KHÓA";
+      activeKeyInfo.style.color = "var(--danger)";
+      activeKeyInfo.innerHTML = `Chưa kích hoạt Key<br><span style="color:var(--gold);">Ví Tạm: ${currentWallet.coins} Coin</span>`;
+      botRoleBadge.textContent = "GUEST";
+      earnTargetKeyLabel.textContent = `Ví Tạm chưa có Key (${currentWallet.coins} Coin)`;
+      giftTargetKeyLabel.textContent = `Ví Tạm (${currentWallet.coins} Coin)`;
+    }
+
+    if (appData.isOP) {
+      adminNav.classList.add("unlocked");
+      const destBox = document.getElementById("secretDestUrlBox");
+      if (destBox) destBox.textContent = getSecretCoinDestinationUrl();
+      const opWBadge = document.getElementById("opCurrentWalletBadge");
+      if (opWBadge) opWBadge.textContent = `${getActiveWalletId(appData)} • ${currentWallet.coins}C`;
+    } else {
+      adminNav.classList.remove("unlocked");
+    }
+
+    // Danh sách Key
+    const ownedEl = document.getElementById("ownedKeysList");
+    if (appData.ownedKeys.length === 0) {
+      ownedEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Chưa có Key nào. Hãy cày 50 Coin ở Ví Tạm để mua Normal Key đầu tiên!</p>`;
+    } else {
+      ownedEl.innerHTML = appData.ownedKeys.map(k => {
+        const kw = ensureWallet(appData, k.code);
+        const isCurrent = appData.activeKey === k.code;
+        return `
+          <div class="item-row" style="${isCurrent ? 'border-color: var(--success);' : ''}">
+            <div class="item-info">
+              <h4 style="color:var(--gold); font-family:monospace;">
+                ${escapeHtml(k.code)}
+                <span class="badge-gold badge" style="margin-left:4px;">${kw.coins} Coin</span>
+              </h4>
+              <p>${escapeHtml(k.tier)} • ${k.boughtAt}</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${appData.isOP ? `
+                <button class="btn btn-success" style="padding:6px 8px;" onclick="adminAdjustOwnedKeyCoins('${escapeHtml(k.code)}', 20)">+20</button>
+                <button class="btn btn-danger" style="padding:6px 8px;" onclick="adminAdjustOwnedKeyCoins('${escapeHtml(k.code)}', -20)">-20</button>
+              ` : ""}
+              <button class="btn ${isCurrent ? 'btn-success' : 'btn-outline'}" style="padding:7px 11px;" onclick="quickUseKey('${escapeHtml(k.code)}')">
+                ${isCurrent ? "Đang dùng" : "Chuyển Key"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Link vượt
+    document.getElementById("earnLinksList").innerHTML = appData.dailyLinks.map(l => {
+      const used = currentWallet.dailyUsed[l.id] || 0;
+      const remain = Math.max(0, l.maxUses - used);
+      const coinLabel = l.min === l.max ? `+${l.min} Coin` : `+${l.min}-${l.max} Coin`;
+      return `
+        <div class="item-row">
+          <div class="item-info">
+            <h4>${escapeHtml(l.name)} <span class="badge-gold badge">${coinLabel}</span></h4>
+            <p>Lượt của Key này hôm nay: <b style="color:${remain > 0 ? 'var(--success)' : 'var(--danger)'};">${remain}/${l.maxUses}</b></p>
+          </div>
+          <button class="btn btn-gold" ${remain <= 0 ? "disabled" : ""} onclick="startShortlinkBypass('${l.id}')">
+            ${remain > 0 ? "VƯỢT LINK" : "HẾT LƯỢT"}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    // Lịch sử Giftcode đã dùng của ví này
+    const usedGcEl = document.getElementById("usedGiftHistory");
+    if (currentWallet.usedGiftcodes.length === 0) {
+      usedGcEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Ví này chưa nhập mã Giftcode nào.</p>`;
+    } else {
+      usedGcEl.innerHTML = currentWallet.usedGiftcodes.map(c => `
+        <span class="badge-success badge" style="margin:0 6px 6px 0; padding:5px 10px;">✓ ${escapeHtml(c)}</span>
+      `).join("");
+    }
+
+    // Kho Bản Hack / Executor (Đồng giá 2 Coin)
+    const hackGateNote = document.getElementById("hackGateNote");
+    hackGateNote.innerHTML = appData.isAuthenticated
+      ? `<span style="color:var(--success);">Đã mở cổng:</span> Mở khóa mỗi bản Hack chỉ <b>2 Coin</b>, lưu vĩnh viễn trên Key <b>${escapeHtml(appData.activeKey)}</b>.`
+      : `<span style="color:var(--danger);">Đang khóa:</span> Vui lòng nhập Key ở mục <b>NOA BOT</b> trước khi mở khóa bản Hack.`;
+
+    document.getElementById("hacksList").innerHTML = appData.hacks.map(hk => {
+      const unlocked = appData.isOP || currentWallet.unlockedHacks.includes(hk.id);
+      return `
+        <div class="card" style="background:var(--bg-input); padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">
+                ${escapeHtml(hk.name)}
+                <span class="badge" style="margin-left:4px;">${escapeHtml(hk.platform)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escapeHtml(hk.tag)}</div>
+              <div style="font-size:12px; color:${unlocked ? 'var(--success)' : 'var(--gold)'}; margin-top:3px;">
+                ${unlocked ? "Đã sở hữu trên Key này" : `Giá: ${hk.price} Coin`}
+              </div>
+            </div>
+            <button class="btn ${unlocked ? 'btn-success' : 'btn-gold'}" onclick="buyOrOpenHack('${hk.id}')">
+              ${unlocked ? "MỞ / TẢI" : `MUA (${hk.price} COIN)`}
+            </button>
+          </div>
+          ${unlocked ? `<div class="code-box">${escapeHtml(hk.link)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    // Cửa hàng Key
+    document.getElementById("keyShopList").innerHTML = KEY_TIERS.map(t => `
+      <div class="item-row">
+        <div class="item-info">
+          <h4>${escapeHtml(t.name)}</h4>
+          <p>${escapeHtml(t.desc)}</p>
+        </div>
+        <button class="btn btn-gold" onclick="buyKeyTier('${t.id}')">${t.price} Coin</button>
+      </div>
+    `).join("");
+
+    // Kho Script Roblox
+    const scriptGateNote = document.getElementById("scriptGateNote");
+    scriptGateNote.innerHTML = appData.isAuthenticated
+      ? `<span style="color:var(--success);">Đang dùng Key ${escapeHtml(appData.activeKey)}:</span> Script đã mở khóa sẽ lưu riêng vào Key này.`
+      : `<span style="color:var(--danger);">Đang khóa:</span> Vui lòng nhập Key ở mục <b>NOA BOT</b> trước khi mua/copy Script.`;
+
+    document.getElementById("scriptsList").innerHTML = appData.scripts.map(sc => {
+      const unlocked = appData.isOP || currentWallet.unlockedScripts.includes(sc.id);
+      return `
+        <div class="card" style="background:var(--bg-input); padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${escapeHtml(sc.name)}</div>
+              <div style="font-size:12px; color:${unlocked ? 'var(--success)' : 'var(--gold)'}; margin-top:2px;">
+                ${unlocked ? "Đã sở hữu trên Key này" : `Giá mở khóa: ${sc.price} Coin`}
+              </div>
+            </div>
+            <button class="btn ${unlocked ? 'btn-success' : ''}" onclick="buyOrCopyScript('${sc.id}')">
+              ${unlocked ? "COPY SCRIPT" : `MUA (${sc.price} COIN)`}
+            </button>
+          </div>
+          ${unlocked ? `<div class="code-box">${escapeHtml(sc.code)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    // Đổi RB
+    document.getElementById("rbPackagesList").innerHTML = appData.rbPackages.map(p => `
+      <div class="item-row">
+        <div class="item-info">
+          <h4>${escapeHtml(p.title)}</h4>
+          <p>Nhận ngay: <b style="color:var(--success);">${escapeHtml(p.reward)}</b></p>
+        </div>
+        <button class="btn btn-gold" onclick="redeemRb('${p.id}')">Đổi (${p.price} Coin)</button>
+      </div>
+    `).join("");
+
+    const rbHistEl = document.getElementById("rbHistoryList");
+    if (appData.rbHistory.length === 0) {
+      rbHistEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Chưa có giao dịch đổi RB nào.</p>`;
+    } else {
+      rbHistEl.innerHTML = appData.rbHistory.map(h => `
+        <div class="item-row">
+          <div class="item-info">
+            <h4>${escapeHtml(h.reward)} → <span style="color:var(--primary);">${escapeHtml(h.username)}</span></h4>
+            <p>Key: ${escapeHtml(h.keyUsed || "N/A")} • ${h.time}</p>
+          </div>
+          <span class="badge-gold badge">${h.status}</span>
+        </div>
+      `).join("");
+    }
+
+    // Quản lý trong BANANA OP HUB
+    if (appData.isOP) {
+      const adminListEl = document.getElementById("adminManageList");
+      let html = `<div style="font-weight:800; font-size:12px; margin-bottom:6px; color:var(--gold);">Danh sách Key đã tạo:</div>`;
+      if (appData.ownedKeys.length === 0) {
+        html += `<p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Chưa có Key nào.</p>`;
+      } else {
+        html += appData.ownedKeys.map(k => {
+          const kw = ensureWallet(appData, k.code);
+          return `
+            <div class="item-row" style="padding:9px 10px;">
+              <div class="item-info">
+                <h4 style="font-family:monospace; color:var(--gold);">${escapeHtml(k.code)} (${kw.coins}C)</h4>
+                <p>${escapeHtml(k.tier)}</p>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-success" style="padding:5px 8px;" onclick="adminAdjustOwnedKeyCoins('${escapeHtml(k.code)}', 50)">+50</button>
+                <button class="btn btn-danger" style="padding:5px 8px;" onclick="adminAdjustOwnedKeyCoins('${escapeHtml(k.code)}', -50)">-50</button>
+                <button class="btn btn-danger" style="padding:5px 8px;" onclick="adminDeleteItem('key','${escapeHtml(k.code)}')">Xóa</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      html += `<div style="font-weight:800; font-size:12px; margin:10px 0 6px; color:var(--success);">Danh sách Giftcode:</div>`;
+      html += appData.giftcodes.map(g => `
+        <div class="item-row" style="padding:9px 10px;">
+          <div class="item-info">
+            <h4>${escapeHtml(g.code)} (+${g.coins} Coin)</h4>
+            <p>Đã dùng: ${g.usedCount}/${g.maxUses}</p>
+          </div>
+          <button class="btn btn-danger" style="padding:5px 9px;" onclick="adminDeleteItem('giftcode','${g.id}')">Xóa</button>
+        </div>
+      `).join("");
+
+      html += `<div style="font-weight:800; font-size:12px; margin:10px 0 6px; color:var(--gold);">Danh sách Bản Hack / Executor:</div>`;
+      html += appData.hacks.map(h => `
+        <div class="item-row" style="padding:9px 10px;">
+          <div class="item-info">
+            <h4>${escapeHtml(h.name)} (${h.price} Coin)</h4>
+            <p>${escapeHtml(h.platform)}</p>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-outline" style="padding:5px 8px;" onclick="adminEditPrice('hack','${h.id}')">Sửa giá</button>
+            <button class="btn btn-danger" style="padding:5px 8px;" onclick="adminDeleteItem('hack','${h.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+
+      html += `<div style="font-weight:800; font-size:12px; margin:10px 0 6px; color:var(--primary);">Danh sách Link Vượt:</div>`;
+      html += appData.dailyLinks.map(l => `
+        <div class="item-row" style="padding:9px 10px;">
+          <div class="item-info">
+            <h4>${escapeHtml(l.name)} (${l.maxUses} lần • ${l.min}-${l.max}C)</h4>
+            <p>${escapeHtml(l.url)}</p>
+          </div>
+          <button class="btn btn-danger" style="padding:5px 9px;" onclick="adminDeleteItem('link','${l.id}')">Xóa</button>
+        </div>
+      `).join("");
+
+      html += `<div style="font-weight:800; font-size:12px; margin:10px 0 6px; color:var(--primary);">Danh sách Script:</div>`;
+      html += appData.scripts.map(s => `
+        <div class="item-row" style="padding:9px 10px;">
+          <div class="item-info">
+            <h4>${escapeHtml(s.name)}</h4>
+            <p>Giá: ${s.price} Coin</p>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-outline" style="padding:5px 8px;" onclick="adminEditPrice('script','${s.id}')">Sửa giá</button>
+            <button class="btn btn-danger" style="padding:5px 8px;" onclick="adminDeleteItem('script','${s.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+
+      html += `<div style="font-weight:800; font-size:12px; margin:10px 0 6px; color:var(--gold);">Danh sách gói RB:</div>`;
+      html += appData.rbPackages.map(r => `
+        <div class="item-row" style="padding:9px 10px;">
+          <div class="item-info">
+            <h4>${escapeHtml(r.title)} (${escapeHtml(r.reward)})</h4>
+            <p>Giá: ${r.price} Coin</p>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-outline" style="padding:5px 8px;" onclick="adminEditPrice('rb','${r.id}')">Sửa giá</button>
+            <button class="btn btn-danger" style="padding:5px 8px;" onclick="adminDeleteItem('rb','${r.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+
+      adminListEl.innerHTML = html;
+      const logBox = document.getElementById("bananaOpLog");
+      if (logBox) logBox.innerHTML = opLogs.map(line => `<div>${escapeHtml(line)}</div>`).join("");
+    }
+  }
+
+  renderAll();
+  updateMidnightCountdown();
+  setInterval(updateMidnightCountdown, 1000);
+</script>
+</body>
+</html>
